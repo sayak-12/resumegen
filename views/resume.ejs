@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %> - Resume</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Georgia', serif; }
+    @media print { 
+      a { color: blue; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 p-10">
+  <div class="text-center mb-6">
+    <h1 class="text-2xl font-bold"><%= data.name %></h1>
+    <p><%= data.location %> | <%= data.email %> | <%= data.phone %> | <%= data.website %></p>
+  </div>
+
+  <section class="mb-6">
+    <h2 class="text-lg font-semibold border-b border-gray-400 mb-2">PROFESSIONAL SUMMARY</h2>
+    <p class="text-sm leading-relaxed"><%= data.summary %></p>
+  </section>
+
+  <section class="mb-6">
+    <h2 class="text-lg font-semibold border-b border-gray-400 mb-2">PROFESSIONAL EXPERIENCE</h2>
+    <% data.experience.forEach(job => { %>
+      <div class="mb-3">
+        <div class="flex justify-between text-sm font-bold">
+          <span><%= job.title %> — <%= job.company %></span>
+          <span><%= job.duration %></span>
+        </div>
+        <div class="text-xs text-gray-600 italic mb-1"><%= job.location %></div>
+        <ul class="list-disc ml-5 text-sm">
+          <% job.details.forEach(point => { %>
+            <li><%= point %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% }) %>
+  </section>
+
+  <section class="mb-6">
+    <h2 class="text-lg font-semibold border-b border-gray-400 mb-2">CERTIFICATIONS</h2>
+    <ul class="list-disc ml-5 text-sm">
+      <% data.certifications.forEach(cert => { %>
+        <li>
+          <% if (cert.link) { %>
+            <a href="<%= cert.link %>" target="_blank"><%= cert.name %></a>
+          <% } else { %>
+            <%= cert.name %>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-lg font-semibold border-b border-gray-400 mb-2">EDUCATION</h2>
+    <p class="text-sm font-semibold"><%= data.education.degree %></p>
+    <p class="text-sm"><%= data.education.university %> — <%= data.education.year %></p>
+  </section>
+
+  <section class="mt-4">
+    <h2 class="text-lg font-semibold border-b border-gray-400 mb-2">SKILLS & PROFICIENCIES</h2>
+    <div class="text-sm text-justify">
+      <%= data.skills.join(", ") %>
+    </div>
+  </section>
+</body>
+</html>

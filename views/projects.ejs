@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Georgia', serif; padding: 20px; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 p-10">
+  <h1 class="text-2xl font-bold text-center my-6">PROJECTS</h1>
+
+  <% data.projects.forEach(proj => { %>
+    <div class="mb-5">
+      <h2 class="text-lg font-semibold border-b border-gray-400 mb-2"><%= proj.name %></h2>
+      <% if (proj.link) { %>
+        <a href="<%= proj.link %>" target="_blank" class="text-blue-600 underline text-sm"><%= proj.link %></a>
+      <% } %>
+      <p class="text-sm mt-1"><%= proj.description %></p>
+      <ul class="list-disc ml-5 text-sm mt-1">
+        <% proj.highlights?.forEach(pt => { %>
+          <li><%= pt %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% }) %>
+</body>
+</html>

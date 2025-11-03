@@ -1,0 +1,17 @@
+{
+  "name": "resumegen",
+  "version": "1.0.0",
+  "description": "Generate a styled resume PDF using EJS, Tailwind, and Puppeteer",
+  "main": "script.js",
+  "scripts": {
+    "test": "nodemon script.js"
+  },
+  "author": "sayak raha",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "puppeteer": "^24.28.0"
+  }
+}
